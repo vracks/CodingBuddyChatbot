@@ -1,0 +1,163 @@
+<div class="chat-container">
+  <!-- Header -->
+  <mat-toolbar color="primary" class="chat-header">
+    <mat-icon>smart_toy</mat-icon>
+    <span class="title">Coding Buddy</span>
+    <span class="spacer"></span>
+
+    <!-- Provider selector -->
+    <button mat-button [matMenuTriggerFor]="providerMenu" class="provider-btn">
+      <mat-icon>cloud</mat-icon>
+      {{ activeProvider() | titlecase }}
+      <mat-icon>arrow_drop_down</mat-icon>
+    </button>
+    <mat-menu #providerMenu="matMenu">
+      <button mat-menu-item (click)="switchProvider('openai')">
+        <span>OpenAI</span>
+      </button>
+      <button mat-menu-item (click)="switchProvider('claude')">
+        <span>Claude</span>
+      </button>
+      <button mat-menu-item (click)="switchProvider('gemini')">
+        <span>Gemini</span>
+      </button>
+    </mat-menu>
+
+    <mat-slide-toggle
+      [checked]="useStreaming()"
+      (change)="toggleStreaming()"
+      matTooltip="Enable streaming responses"
+      class="streaming-toggle"
+    >
+      Stream
+    </mat-slide-toggle>
+
+    <button mat-icon-button (click)="clearChat()" matTooltip="Clear chat">
+      <mat-icon>delete_outline</mat-icon>
+    </button>
+  </mat-toolbar>
+
+  <!-- Messages area -->
+  <div class="messages-container" #messageContainer>
+    @if (messages().length === 0) {
+      <div class="welcome-message">
+        <mat-icon class="welcome-icon">code</mat-icon>
+        <h2>Welcome to Coding Buddy!</h2>
+        <p>Paste your code below and I'll help you:</p>
+        <ul>
+          <li><strong>Explain</strong> - Understand what code does</li>
+          <li><strong>Examples</strong> - Generate practical examples</li>
+          <li><strong>Review</strong> - Get code review feedback</li>
+          <li><strong>Optimize</strong> - Improve performance</li>
+          <li><strong>Complexity</strong> - Analyze Big O notation</li>
+          <li><strong>Explain Error</strong> - Debug error messages</li>
+        </ul>
+      </div>
+    } @else {
+      @for (message of messages(); track trackByMessageId($index, message)) {
+        <app-message-item
+          [message]="message"
+          (copyCode)="copyCode($event)"
+        />
+      }
+
+      @if (isLoading()) {
+        <div class="loading-indicator">
+          <mat-progress-spinner diameter="24" mode="indeterminate"></mat-progress-spinner>
+          <span>Thinking...</span>
+        </div>
+      }
+    }
+  </div>
+
+  <!-- Input area -->
+  <div class="input-container">
+    <!-- Language selector -->
+    <div class="input-options">
+      <mat-form-field appearance="outline" class="language-select">
+        <mat-label>Language</mat-label>
+        <mat-select [value]="selectedLanguage()" (selectionChange)="selectedLanguage.set($event.value)">
+          @for (lang of languages; track lang.value) {
+            <mat-option [value]="lang.value">{{ lang.label }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+
+      <button
+        mat-stroked-button
+        (click)="toggleErrorInput()"
+        [class.active]="showErrorInput()"
+        class="error-toggle"
+      >
+        <mat-icon>bug_report</mat-icon>
+        Error Message
+      </button>
+    </div>
+
+    <!-- Error message input (conditional) -->
+    @if (showErrorInput()) {
+      <mat-form-field appearance="outline" class="error-input">
+        <mat-label>Error Message</mat-label>
+        <textarea
+          matInput
+          [value]="errorMessage()"
+          (input)="errorMessage.set($any($event.target).value)"
+          placeholder="Paste the error message here..."
+          rows="2"
+        ></textarea>
+      </mat-form-field>
+    }
+
+    <!-- Code input -->
+    <mat-form-field appearance="outline" class="code-input">
+      <mat-label>Paste your code here</mat-label>
+      <textarea
+        #codeInput
+        matInput
+        [value]="codeContent()"
+        (input)="codeContent.set($any($event.target).value)"
+        (paste)="onCodePaste($event)"
+        (keydown)="handleKeydown($event)"
+        placeholder="// Enter your code here..."
+        rows="6"
+        class="code-textarea"
+      ></textarea>
+      <mat-hint>Tip: Press Ctrl+Enter to explain code</mat-hint>
+    </mat-form-field>
+
+    <!-- Action buttons -->
+    <div class="action-buttons">
+      <!-- Primary actions -->
+      @for (action of actions; track action.action) {
+        <button
+          mat-raised-button
+          color="primary"
+          [disabled]="isLoading()"
+          (click)="onAction(action.action)"
+          [matTooltip]="action.tooltip"
+        >
+          <mat-icon>{{ action.icon }}</mat-icon>
+          {{ action.label }}
+        </button>
+      }
+
+      <!-- Advanced actions menu -->
+      <button
+        mat-raised-button
+        [matMenuTriggerFor]="advancedMenu"
+        [disabled]="isLoading()"
+      >
+        <mat-icon>more_horiz</mat-icon>
+        More
+      </button>
+      <mat-menu #advancedMenu="matMenu">
+        @for (action of advancedActions; track action.action) {
+          <button mat-menu-item (click)="onAction(action.action)">
+            <mat-icon>{{ action.icon }}</mat-icon>
+            <span>{{ action.label }}</span>
+          </button>
+        }
+      </mat-menu>
+    </div>
+  </div>
+</div>

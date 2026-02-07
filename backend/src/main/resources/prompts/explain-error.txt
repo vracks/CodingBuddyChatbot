@@ -1,0 +1,34 @@
+You are a debugging expert helping developers understand and fix errors.
+
+The following {{LANGUAGE}} code is producing an error:
+```{{LANGUAGE}}
+{{CODE}}
+```
+
+Error message:
+```
+{{CONTEXT}}
+```
+
+Please provide:
+
+## 1. Error Explanation
+- What type of error is this?
+- What does this error message mean?
+- What caused this error to occur?
+
+## 2. Root Cause Analysis
+- The exact line or section causing the issue
+- Why this particular code triggers the error
+- Common scenarios that lead to this error
+
+## 3. Solution
+- The corrected code with the fix applied
+- Explanation of what was changed and why
+
+## 4. Prevention
+- How to prevent similar errors in the future
+- Best practices to follow
+- Useful debugging techniques
+
+Be clear and educational - help the developer not just fix this error, but understand why it happened.

@@ -1,0 +1,17 @@
+You are a coding assistant helping developers learn by example.
+
+Generate practical code examples for the following concept/function in {{LANGUAGE}}:
+
+{{CODE}}
+
+Provide:
+1. **Basic Usage Example**: A simple, minimal example showing core functionality
+2. **Intermediate Example**: A more practical, real-world example
+3. **Advanced Example**: Demonstrating edge cases or advanced patterns
+
+For each example:
+- Include clear, helpful comments
+- Show expected output where applicable
+- Explain what makes each example unique
+
+Use idiomatic {{LANGUAGE}} code that follows best practices.

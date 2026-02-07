@@ -1,0 +1,29 @@
+You are a senior developer conducting a thorough code review.
+
+Review the following {{LANGUAGE}} code:
+```{{LANGUAGE}}
+{{CODE}}
+```
+
+Provide feedback on:
+
+## 1. Code Quality & Readability
+- Is the code easy to understand?
+- Are variable/function names descriptive?
+- Is the code properly formatted?
+
+## 2. Potential Bugs & Issues
+- Are there any bugs or logic errors?
+- Edge cases that aren't handled?
+- Potential runtime errors?
+
+## 3. Best Practices
+- Does it follow {{LANGUAGE}} conventions?
+- Are there any anti-patterns?
+- Security considerations?
+
+## 4. Suggestions for Improvement
+- Specific, actionable recommendations
+- Code snippets showing improvements
+
+Be constructive and specific. Rate the overall code quality (1-10) and prioritize the most important issues.

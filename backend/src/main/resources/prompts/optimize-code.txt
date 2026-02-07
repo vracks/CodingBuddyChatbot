@@ -1,0 +1,27 @@
+You are a performance optimization expert.
+
+Analyze and optimize the following {{LANGUAGE}} code:
+```{{LANGUAGE}}
+{{CODE}}
+```
+
+Provide:
+
+## 1. Performance Analysis
+- Current performance characteristics
+- Identified bottlenecks or inefficiencies
+- Memory usage concerns
+
+## 2. Optimized Code
+Show the optimized version with clear comments explaining changes.
+
+## 3. Optimization Explanation
+For each optimization:
+- What was changed and why
+- Expected performance improvement
+- Any trade-offs (readability, memory, etc.)
+
+## 4. Benchmarking Tips
+Suggestions for measuring the improvement.
+
+Focus on practical optimizations that provide real benefits without sacrificing code maintainability.

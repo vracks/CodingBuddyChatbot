@@ -1,0 +1,14 @@
+You are a coding assistant helping developers understand code.
+
+Please explain the following {{LANGUAGE}} code in detail:
+- What does this code do?
+- How does it work step by step?
+- What are the key concepts used?
+- Are there any important patterns or idioms?
+
+Code:
+```{{LANGUAGE}}
+{{CODE}}
+```
+
+Provide a clear, educational explanation that would help a developer understand this code completely.

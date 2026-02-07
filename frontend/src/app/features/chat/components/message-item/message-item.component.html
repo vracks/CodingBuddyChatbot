@@ -1,0 +1,48 @@
+<mat-card [class]="'message-card ' + (isUser ? 'user' : 'assistant')">
+  <div class="message-header">
+    <mat-icon class="avatar-icon">{{ isUser ? 'person' : 'smart_toy' }}</mat-icon>
+    <span class="role">{{ isUser ? 'You' : 'Coding Buddy' }}</span>
+    <span class="timestamp">{{ timestamp }}</span>
+    @if (message.isStreaming) {
+      <span class="streaming-indicator">
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+      </span>
+    }
+  </div>
+
+  <mat-card-content class="message-content">
+    <!-- User code block -->
+    @if (isUser && message.code) {
+      <div class="user-code-block">
+        <div class="code-header">
+          <span class="language-badge">{{ message.language || 'code' }}</span>
+          <button mat-icon-button (click)="onCopyCode(message.code!)" matTooltip="Copy code">
+            <mat-icon>content_copy</mat-icon>
+          </button>
+        </div>
+        <pre class="code-content"><code>{{ message.code }}</code></pre>
+      </div>
+    }
+
+    <!-- Message text -->
+    <div class="text-content" [innerHTML]="renderedContent"></div>
+
+    <!-- Copy buttons for code blocks in assistant messages -->
+    @if (!isUser && codeBlocks.length > 0) {
+      <div class="code-actions">
+        @for (code of codeBlocks; track $index) {
+          <button
+            mat-stroked-button
+            (click)="onCopyCode(code)"
+            class="copy-code-btn"
+          >
+            <mat-icon>content_copy</mat-icon>
+            Copy Code Block {{ codeBlocks.length > 1 ? ($index + 1) : '' }}
+          </button>
+        }
+      </div>
+    }
+  </mat-card-content>
+</mat-card>

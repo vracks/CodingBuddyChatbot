@@ -1,0 +1,217 @@
+.message-card {
+  margin-bottom: 0;
+  border-radius: 12px;
+
+  &.user {
+    background: #e3f2fd;
+    margin-left: 48px;
+  }
+
+  &.assistant {
+    background: white;
+    margin-right: 48px;
+    border: 1px solid #e0e0e0;
+  }
+}
+
+.message-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px 0;
+
+  .avatar-icon {
+    font-size: 20px;
+    width: 20px;
+    height: 20px;
+    color: #666;
+  }
+
+  .role {
+    font-weight: 500;
+    font-size: 14px;
+    color: #333;
+  }
+
+  .timestamp {
+    font-size: 12px;
+    color: #999;
+    margin-left: auto;
+  }
+
+  .streaming-indicator {
+    display: flex;
+    gap: 4px;
+    margin-left: 8px;
+
+    .dot {
+      width: 6px;
+      height: 6px;
+      background: #3f51b5;
+      border-radius: 50%;
+      animation: bounce 1.4s infinite ease-in-out both;
+
+      &:nth-child(1) { animation-delay: -0.32s; }
+      &:nth-child(2) { animation-delay: -0.16s; }
+    }
+  }
+}
+
+@keyframes bounce {
+  0%, 80%, 100% { transform: scale(0); }
+  40% { transform: scale(1); }
+}
+
+.message-content {
+  padding: 12px 16px 16px !important;
+}
+
+.text-content {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #333;
+
+  :deep(p) {
+    margin: 0 0 12px;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+
+  :deep(h1), :deep(h2), :deep(h3), :deep(h4) {
+    margin: 16px 0 8px;
+    color: #1a1a1a;
+
+    &:first-child {
+      margin-top: 0;
+    }
+  }
+
+  :deep(h2) {
+    font-size: 1.2em;
+    border-bottom: 1px solid #e0e0e0;
+    padding-bottom: 4px;
+  }
+
+  :deep(ul), :deep(ol) {
+    margin: 8px 0;
+    padding-left: 24px;
+  }
+
+  :deep(li) {
+    margin-bottom: 4px;
+  }
+
+  :deep(code) {
+    background: #f5f5f5;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-family: 'Fira Code', 'Consolas', monospace;
+    font-size: 13px;
+    color: #c62828;
+  }
+
+  :deep(pre) {
+    background: #263238;
+    color: #aed581;
+    padding: 16px;
+    border-radius: 8px;
+    overflow-x: auto;
+    margin: 12px 0;
+
+    code {
+      background: transparent;
+      color: inherit;
+      padding: 0;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+  }
+
+  :deep(strong) {
+    font-weight: 600;
+    color: #1a1a1a;
+  }
+
+  :deep(blockquote) {
+    border-left: 4px solid #3f51b5;
+    margin: 12px 0;
+    padding: 8px 16px;
+    background: #f5f5f5;
+    color: #666;
+  }
+}
+
+.user-code-block {
+  background: #263238;
+  border-radius: 8px;
+  overflow: hidden;
+  margin-bottom: 12px;
+
+  .code-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 12px;
+    background: rgba(255, 255, 255, 0.1);
+
+    .language-badge {
+      font-size: 12px;
+      color: #aed581;
+      text-transform: uppercase;
+      font-weight: 500;
+    }
+
+    button {
+      color: #aed581;
+    }
+  }
+
+  .code-content {
+    margin: 0;
+    padding: 16px;
+    color: #aed581;
+    font-family: 'Fira Code', 'Consolas', monospace;
+    font-size: 13px;
+    line-height: 1.5;
+    overflow-x: auto;
+
+    code {
+      background: transparent;
+    }
+  }
+}
+
+.code-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid #e0e0e0;
+
+  .copy-code-btn {
+    font-size: 12px;
+
+    mat-icon {
+      font-size: 16px;
+      width: 16px;
+      height: 16px;
+      margin-right: 4px;
+    }
+  }
+}
+
+// Responsive
+@media (max-width: 600px) {
+  .message-card {
+    &.user {
+      margin-left: 16px;
+    }
+
+    &.assistant {
+      margin-right: 16px;
+    }
+  }
+}
